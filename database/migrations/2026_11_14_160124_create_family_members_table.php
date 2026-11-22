@@ -17,7 +17,7 @@ return new class extends Migration
             $table->uuid('head_of_family_id');
             $table->foreign('head_of_family_id')->references('id')->on('head_of_families');
 
-             $table->uuid('user_id');
+            $table->uuid('user_id');
             $table->foreign('user_id')->references('id')->on('users');
 
             $table->string('profile_picture');

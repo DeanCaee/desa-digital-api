@@ -24,12 +24,16 @@ class HeadOfFamily extends Model
     {
         return $this->belongsTo(User::class);
     }
-    public function FamilyMember()
+    public function FamilyMembers()
     {
         return $this->hasMany(FamilyMember::class);
     }
-    public function SocialassistanceRecipient()
+    public function SocialassistanceRecipients()
     {
         return $this->hasMany(SocialAssistanceRecipient::class);
+    }
+    public function EventParticipants()
+    {
+        return $this->hasMany(EventParticipant::class);
     }
 }

@@ -18,4 +18,9 @@ class Event extends Model
         'time',
         'is_active'
     ];
+    public function EventParticipants()
+    {
+        return $this->hasMany(EventParticipant::class);
+        
+    }
 }

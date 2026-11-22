@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
-            $table->uuid('id')->primary;
+            $table->uuid('id')->primary();
             $table->string('thumbnail');
             $table->string('name');
             $table->longText('description');
             $table->decimal('price', 10, 5);
             $table->date('date');
             $table->time('time');
-            $table->boolean('is_active')->default('true');
+            $table->boolean('is_active')->default(true);
 
             $table->softDeletes();
             $table->timestamps();

@@ -55,4 +55,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(FamilyMember::class);
     }
+    public function deveplomentApplicants()
+    {
+        return $this->hasMany(DeveplomentApplicant::class);
+    }
 }
