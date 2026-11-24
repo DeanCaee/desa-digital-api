@@ -47,14 +47,26 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function scopeSearch($query, $search)
+    {
+        return $query->where('name', 'like', '%'.$search.'%'    )
+            ->orWhere('email', 'like', '%'.$search.'%');
+    }
+
+
     public function HeadOfFamily()
     {
         return $this->hasOne(HeadOfFamily::class);
     }
+
+
     public function FamilyMember()
     {
         return $this->hasOne(FamilyMember::class);
     }
+
+
     public function deveplomentApplicants()
     {
         return $this->hasMany(DeveplomentApplicant::class);
