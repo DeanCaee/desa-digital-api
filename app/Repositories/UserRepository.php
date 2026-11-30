@@ -3,13 +3,15 @@
 namespace App\Repositories;
 use App\Interfaces\UserRepositoryInterface;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Exception;
 use Override;
 
 class UserRepository implements UserRepositoryInterface
 {
     public function getAll(
-        ?string $search, 
-        ?int $limit, 
+        ?string $search,
+        ?int $limit,
         bool $execute
     ){
         $query = User::where(function($query) use ($search) {
@@ -33,16 +35,23 @@ class UserRepository implements UserRepositoryInterface
         ?int $rowPerPage
     ){
         $query = $this->getAll(
-            $search, 
-            $rowPerPage, 
+            $search,
+            $rowPerPage,
             false
             );
-            return $query->paginate($rowPerPage);   
+            return $query->paginate($rowPerPage);
     }
+    public function getById(
+        string $id
+        ){
+            $query = User::where('id', $id);
+
+            return $query->first();
+        }
     public function create(
         array $data
         ){
-        DB::beginTransaction(); 
+        DB::beginTransaction();
 
         try{
             $user = new User;
@@ -55,8 +64,8 @@ class UserRepository implements UserRepositoryInterface
 
             return $user;
         } catch(\Exception $e){
-        DB:: rollBack();
+        DB::rollBack();
         throw new Exception($e->getMessage());
         }
-        }
-}   
+    }
+}
