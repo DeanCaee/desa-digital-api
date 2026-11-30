@@ -3,6 +3,7 @@
 namespace App\Repositories;
 use App\Interfaces\UserRepositoryInterface;
 use App\Models\User;
+use Override;
 
 class UserRepository implements UserRepositoryInterface
 {
@@ -38,4 +39,24 @@ class UserRepository implements UserRepositoryInterface
             );
             return $query->paginate($rowPerPage);   
     }
+    public function create(
+        array $data
+        ){
+        DB::beginTransaction(); 
+
+        try{
+            $user = new User;
+            $user->name= $data['name'];
+            $user->email= $data['email'];
+            $user->password= bcrypt($data['password']);
+            $user->save();
+
+            DB::commit();
+
+            return $user;
+        } catch(\Exception $e){
+        DB:: rollBack();
+        throw new Exception($e->getMessage());
+        }
+        }
 }   

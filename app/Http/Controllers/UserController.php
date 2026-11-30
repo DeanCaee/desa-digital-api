@@ -50,9 +50,15 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(UserStoreRequest $request)
     {
-        //
+        $request = $request->validate();
+
+        try{
+            $user = $this->userRepository->create($request);
+            
+            return ResponseHelper::jsonResponse(true, 'User berhasil ditambahkan', new UserResource());
+        }
     }
 
     /**
