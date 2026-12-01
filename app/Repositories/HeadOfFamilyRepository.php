@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Repositories;
-
+use App\Models\HeadOfFamily;
 use App\Interfaces\HeadOfFamilyRepositoryInterface;
+use Exception;
+use Override;
 
 class HeadOfFamilyRepository implements HeadOfFamilyRepositoryInterface
 {

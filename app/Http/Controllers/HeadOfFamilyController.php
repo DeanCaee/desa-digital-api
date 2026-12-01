@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Helpers\ResponseHelper;
+use App\Http\Resources\HeadOfFamilyResource;
+use App\Interfaces\HeadOfFamilyRepositoryInterface;
+use App\Http\Resources\PaginateResource;
 class HeadOfFamilyController extends Controller
 {
     private HeadOfFamilyRepositoryInterface $headOfFamilyRepository;

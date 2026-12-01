@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Interfaces\UserRepositoryInterface;
-use App\Repositories\UserRepository;    
+use App\Repositories\UserRepository;
+use App\Interfaces\HeadOfFamilyRepositoryInterface;
+use App\Repositories\HeadOfFamilyRepository;    
 class RepositoryServiceProvider extends ServiceProvider
 {
     /**
