@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class SetLocale
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle($request, Closure $next)
+{
+    // Cek header Accept-Language dari client (Postman)
+    $locale = $request->header('Accept-Language', 'id');
+
+    if (in_array($locale, ['en', 'id'])) {
+        app()->setLocale($locale);
+    }
+
+    return $next($request);
+}
+}

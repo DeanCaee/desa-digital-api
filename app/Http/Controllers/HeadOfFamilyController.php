@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Helpers\ResponseHelper;
+use App\Http\Requests\HeadOfFamilyStoreRequest;
 use App\Http\Resources\HeadOfFamilyResource;
 use App\Interfaces\HeadOfFamilyRepositoryInterface;
 use App\Http\Resources\PaginateResource;
+use App\Models\HeadOfFamily;
+
 class HeadOfFamilyController extends Controller
 {
     private HeadOfFamilyRepositoryInterface $headOfFamilyRepository;
@@ -55,9 +58,17 @@ class HeadOfFamilyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(HeadOfFamilyStoreRequest $request)
     {
-        //
+        $request = $request->validated();
+
+        try{
+            $headOfFamily = $this->headOfFamilyRepository->create($request);
+
+            return ResponseHelper::jsonResponse(true, 'Kepala Keluarga berhasil ditambahkan', new HeadOfFamilyResource($headOfFamily), 201);
+        } catch (\Exception $e){
+            return ResponseHelper::jsonResponse(false, $e->getMessage(),null, 500);
+        }
     }
 
     /**
